@@ -1,0 +1,64 @@
+# PDV — Configuração Apache
+
+# Impede listagem de diretórios
+Options -Indexes
+
+# UTF-8 padrão
+AddDefaultCharset UTF-8
+
+# URLs amigáveis (quando mod_rewrite estiver disponível)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Base dinâmica: funciona na raiz ou em subpasta.
+    # (Não é necessário definir RewriteBase manualmente.)
+
+    # Não reescreve arquivos e diretórios existentes.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Não interfere na pasta do instalador.
+    RewriteCond %{REQUEST_URI} !^.*/install/
+
+    # Encaminha todo o restante para o front controller.
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Bloqueia acesso a arquivos sensíveis
+<FilesMatch "\.(sql|log|md|lock|json)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Impede acesso ao .htaccess e afins
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Cabeçalhos de segurança
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Cache de assets estáticos
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+</IfModule>

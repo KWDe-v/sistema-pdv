@@ -1,0 +1,30 @@
+# Configuração com credenciais reais do banco (NÃO versionar)
+/config/database.php
+
+# Bloqueio de instalação
+/storage/installed.lock
+
+# Logs, cache e sessões
+/storage/logs/*
+/storage/cache/*
+/storage/sessions/*
+!/storage/logs/.gitkeep
+!/storage/cache/.gitkeep
+!/storage/sessions/.gitkeep
+
+# Uploads enviados pelos usuários
+/uploads/products/*
+/uploads/company/*
+/uploads/users/*
+!/uploads/products/.gitkeep
+!/uploads/company/.gitkeep
+!/uploads/users/.gitkeep
+
+# Sistema operacional / editores
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+*.log
+.idea/
+.vscode/

@@ -1,0 +1,35 @@
+/*!
+ * PDV — Estilos de impressão de comprovantes (58mm, 80mm, A4).
+ */
+
+@media screen {
+  .receipt-page { margin: 1.5rem auto; box-shadow: 0 2px 10px rgba(0,0,0,.15); background: #fff; color: #000; }
+  .receipt-toolbar { text-align: center; margin: 1rem; }
+}
+
+.receipt {
+  font-family: "Courier New", monospace; color: #000; background: #fff;
+  font-size: 12px; line-height: 1.35; padding: 8px 10px;
+}
+.receipt.size-58 { width: 58mm; }
+.receipt.size-80 { width: 80mm; }
+.receipt.size-a4 { width: 210mm; padding: 20mm; font-family: Arial, sans-serif; font-size: 13px; }
+
+.receipt .center { text-align: center; }
+.receipt .right { text-align: right; }
+.receipt .bold { font-weight: 700; }
+.receipt .lg { font-size: 15px; }
+.receipt hr { border: none; border-top: 1px dashed #000; margin: 6px 0; }
+.receipt table { width: 100%; border-collapse: collapse; }
+.receipt .item-name { }
+.receipt .row { display: flex; justify-content: space-between; }
+.receipt .muted { color: #333; }
+
+@media print {
+  html, body { background: #fff !important; margin: 0; padding: 0; }
+  .no-print { display: none !important; }
+  .receipt-page { margin: 0; box-shadow: none; }
+  .receipt { padding: 0; }
+  @page { margin: 4mm; }
+  .receipt.size-a4 { padding: 12mm; }
+}
